@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<div th:replace="~{fragments/navbar :: navbar('Product Details')}"></div>
+
+<div style="
+max-width:1000px;
+margin:40px auto;
+padding:20px;
+display:flex;
+gap:30px;">
+
+    <div>
+        <img th:src="${product.image}"
+             style="width:450px;
+             border-radius:10px;">
+    </div>
+
+    <div>
+
+        <h1 th:text="${product.name}"></h1>
+
+        <h2>
+            ₹ <span th:text="${product.price}"></span>
+        </h2>
+
+        <p th:text="${product.description}"></p>
+<a th:href="@{/addToCart/{id}(id=${product.id})}"
+   style="
+   background:#2563eb;
+   color:white;
+   padding:12px 20px;
+   border-radius:6px;
+   text-decoration:none;">
+    Add To Cart
+</a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

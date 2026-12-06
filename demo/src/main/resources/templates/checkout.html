@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<body style="
+margin:0;
+font-family:Arial,sans-serif;
+background:#f4f6f9;">
+
+<div th:replace="~{fragments/navbar :: navbar('Checkout')}"></div>
+
+<div style="
+max-width:1200px;
+margin:30px auto;
+padding:20px;">
+
+    <h1 style="
+    text-align:center;
+    color:#1e293b;">
+        Checkout
+    </h1>
+
+    <div th:each="c : ${cartItems}"
+         style="
+         display:flex;
+         gap:25px;
+         align-items:center;
+         background:white;
+         padding:20px;
+         margin-bottom:20px;
+         border-radius:12px;
+         box-shadow:0 2px 10px rgba(0,0,0,0.1);">
+
+        <!-- Product Image -->
+        <img th:src="${c.product.image}"
+             style="
+             width:180px;
+             height:180px;
+             object-fit:cover;
+             border-radius:10px;">
+
+        <!-- Product Details -->
+        <div>
+
+            <h2 th:text="${c.product.name}"></h2>
+
+            <h3 style="color:#2563eb;">
+                ₹ <span th:text="${c.product.price}"></span>
+            </h3>
+
+            <p>
+                Quantity :
+                <span th:text="${c.quantity}"></span>
+            </p>
+
+            <h3 style="color:green;">
+                Total :
+                ₹ <span th:text="${c.product.price * c.quantity}"></span>
+            </h3>
+
+        </div>
+
+    </div>
+
+    <!-- Grand Total -->
+
+    <div style="
+    background:white;
+    padding:25px;
+    border-radius:12px;
+    text-align:center;
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);">
+
+        <h2>
+            Grand Total :
+            ₹ <span th:text="${grandTotal}"></span>
+        </h2>
+
+        <form action="/placeOrder"
+              method="post">
+
+            <button type="submit"
+                    style="
+                    background:#2563eb;
+                    color:white;
+                    border:none;
+                    padding:12px 25px;
+                    font-size:18px;
+                    border-radius:8px;
+                    cursor:pointer;">
+                Place Order
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<body>
+
+<div th:replace="~{fragments/navbar :: navbar('My Orders')}"></div>
+
+<div style="padding:40px;">
+
+<h1>My Orders</h1>
+
+<div th:each="o : ${orders}"
+     style="
+     border:1px solid #ddd;
+     padding:20px;
+     margin-bottom:20px;">
+
+    <img th:src="${o.product.image}"
+         width="150">
+
+    <h2 th:text="${o.product.name}"></h2>
+
+    <h3>
+        Quantity :
+        <span th:text="${o.quantity}"></span>
+    </h3>
+
+    <h3>
+        ₹
+        <span th:text="${o.totalPrice}"></span>
+    </h3>
+
+    <h3>
+        Status :
+        <span th:text="${o.status}"></span>
+    </h3>
+
+</div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Login</title>
+</head>
+
+<body>
+
+<div th:replace="~{fragments/navbar :: navbar('Faaah.com')}"></div>
+
+<h2>Login</h2>
+
+<form action="/loginUser" method="post">
+
+    <input
+        type="email"
+        name="email"
+        placeholder="Email">
+
+    <br><br>
+
+    <input
+        type="password"
+        name="password"
+        placeholder="Password">
+
+    <br><br>
+
+    <button type="submit">
+        Login
+    </button>
+
+</form>
+
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<body>
+
+<div th:replace="~{fragments/navbar :: navbar('Edit Product')}"></div>
+
+<div style="padding:40px;">
+
+<h2>Edit Product</h2>
+
+<form action="/updateProduct"
+      method="post">
+
+    <input type="hidden"
+           name="id"
+           th:value="${product.id}">
+
+    <input type="text"
+           name="name"
+           th:value="${product.name}">
+
+    <br><br>
+
+    <input type="number"
+           step="0.01"
+           name="price"
+           th:value="${product.price}">
+
+    <br><br>
+
+    <input type="text"
+           name="image"
+           th:value="${product.image}">
+
+    <br><br>
+
+    <textarea name="description"
+              th:text="${product.description}">
+    </textarea>
+
+    <br><br>
+
+    <button type="submit">
+        Update Product
+    </button>
+
+</form>
+
+</div>
+
+</body>
+</html>
